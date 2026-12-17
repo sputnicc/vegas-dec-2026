@@ -364,7 +364,7 @@ var EXTRA_COLORS = ["#b79cff","#e2b15a","#ff8a65","#9ad7ff","#c5e86c"];
 var DEFAULT_VOTERS = ["Nicolas","Vaclav","Sean"];
 var TARGET = 500;
 var LIVE_URL = "https://api.npoint.io/b6721f848b5e1705b0fb";
-var KEY = "wolfpack-vegas-vote-v2";
+var KEY = "wolfpack-vegas-vote-v3";
 var HOUR = 44;
 var AXIS0 = 13;
 var AXIS1 = 28;
@@ -593,7 +593,9 @@ function normalizeRemote(remote){
 }
 function mergeRemote(remote){
   var inc = normalizeRemote(remote);
-  inc.order.forEach(function(n){ if (state.order.indexOf(n) < 0) state.order.push(n); });
+  var keepMe = me && state.order.indexOf(me) >= 0 && inc.order.indexOf(me) < 0;
+  state.order = inc.order.slice();
+  if (keepMe) state.order.push(me);
   Object.keys(inc.voters).forEach(function(n){
     var iv = inc.voters[n];
     var lv = state.voters[n];
