@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<meta name="robots" content="noindex">
+<title>Vegas Dec 18–20 · Wolfpack Vote</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080c; --bg2:#0e1016; --card:#13161d; --card2:#191d26; --line:#2a303b; --line2:#3a4250;
+  --gold:#e0c27a; --gold2:#f6e7c4; --gold-dim:#8d7340;
+  --emerald:#3dcc8e; --emerald-dim:#123528;
+  --ink:#f7f2e8; --muted:#b7b1a6; --dim:#817b72;
+  --rose:#f0a0c4; --sky:#8ec8ff; --amber:#e2b15a; --red:#e07a7a;
+  --hour:44px; --hours:15; --sticky:124px;
+  --sans:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Cormorant Garamond",Palatino,"Palatino Linotype",Georgia,serif;
+  --shadow:0 18px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sticky) + 12px);max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;font-weight:400;
+  background-image:radial-gradient(900px 420px at 50% -180px,rgba(224,194,122,.16),transparent 60%),radial-gradient(700px 480px at 100% 8%,rgba(61,204,142,.07),transparent 55%);
+  background-attachment:fixed;padding-bottom:108px;max-width:100%;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+a{color:var(--gold2)}
+.wrap{width:min(1180px, calc(100% - 28px));margin:0 auto}
+.hero{text-align:center;padding:36px 16px 18px}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:680}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7vw,78px);line-height:.9;margin:8px 0 0;letter-spacing:.01em;
+  background:linear-gradient(180deg,#fff6df 10%,#e0c27a 52%,#8d7340 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .when{margin-top:8px;color:var(--gold2);letter-spacing:.28em;text-transform:uppercase;font-size:12px;font-weight:680}
+.steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px auto 0;max-width:760px;color:var(--muted);font-size:13px}
+.steps span{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:999px;padding:6px 10px}
+.steps b{color:var(--gold2);font-weight:680}
+
+.sticky{position:sticky;top:0;z-index:40;background:rgba(7,8,12,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.sticky .wrap{padding:10px 0 10px}
+.bar-top{display:flex;align-items:flex-end;gap:12px;justify-content:space-between}
+.who-col{min-width:0;flex:1}
+.lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:680;margin:0 0 6px 2px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;max-width:100%;padding-bottom:1px}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;display:flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:5px 12px 5px 5px;font-size:13.5px;font-weight:680;cursor:pointer;transition:.16s}
+.pill .dot{width:22px;height:22px;border-radius:50%;background:var(--c);color:#111;display:grid;place-items:center;font-size:10px;font-weight:680}
+.pill.on{border-color:var(--c, var(--gold));box-shadow:0 0 0 1px var(--c, var(--gold)) inset,0 0 22px color-mix(in srgb, var(--c, var(--gold)) 28%, transparent)}
+.pill.add{padding:6px 12px;color:var(--muted)}
+.syncrow{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.sync{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:12px;font-weight:560;padding:6px 10px;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--dim);display:block}
+.sync.live i{background:var(--emerald);box-shadow:0 0 0 4px rgba(61,204,142,.15)}
+.sync.saving i{background:var(--gold);animation:pulse 1s ease infinite}
+.sync.offline i{background:var(--amber)}
+@keyframes pulse{50%{opacity:.35}}
+.refresh{border:1px solid var(--line2);background:transparent;color:var(--gold2);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:680;cursor:pointer}
+.refresh:hover{border-color:var(--gold)}
+.switch{display:flex;gap:6px;margin-top:8px;max-width:100%}
+.switch button{flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:7px 8px;font-size:12.5px;font-weight:680;letter-spacing:.02em;cursor:pointer}
+.switch button.on{color:#1a1406;background:linear-gradient(180deg,#f3e2b3,#d7b56a);border-color:#f3e2b3}
+.votingas{font-size:12px;color:var(--muted);margin-top:6px}
+.votingas b{color:var(--gold2)}
+
+.shell{width:min(1180px, calc(100% - 28px));margin:18px auto 0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.shell.with-side{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1100px){
+  .shell.with-side{grid-template-columns:minmax(0,1fr) 300px}
+  .sidebar{display:block}
+}
+.main{min-width:0}
+.sidebar{position:sticky;top:calc(var(--sticky) + 14px);max-height:calc(100vh - var(--sticky) - 120px);overflow:auto;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+@media (max-width:1099px){.sidebar{display:none}}
+.sidebar h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:0 0 4px}
+.sidebar .sub{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.mini{list-style:none;margin:0;padding:0}
+.mini li{padding:8px 0;border-top:1px solid var(--line)}
+.mini li:first-child{border-top:0}
+.mini .when{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:680}
+.mini .pick{font-size:13.5px;font-weight:680;margin-top:2px}
+.mini .meta{color:var(--muted);font-size:12px;margin-top:3px}
+.side-bud{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.mobile-summary{display:block}
+@media (min-width:1100px){.mobile-summary{display:none}}
+
+.panel{background:linear-gradient(180deg,rgba(25,29,38,.92),rgba(19,22,29,.92));border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;min-width:0}
+.panel.felt{background:radial-gradient(120% 140% at 50% 0%,#16382c 0%,#0d241c 58%,#091710 100%);border-color:#1e5340;box-shadow:inset 0 0 0 1px rgba(224,194,122,.28)}
+.kicker{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:680;color:var(--gold);margin-bottom:4px}
+.panel h2,.mobile-summary h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.pace{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pace button{text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);border-radius:14px;padding:12px;cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:4px;transition:.16s}
+.pace button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 8px 28px rgba(224,194,122,.12)}
+.pace button:hover{transform:translateY(-1px)}
+.pace b{font-size:15px;line-height:1.25}
+.pace .d{color:#d5e4db;font-size:12.5px}
+.pace .who{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px;padding-top:8px;align-items:center}
+.count{font-size:12px;color:var(--gold2);font-weight:680;margin-right:2px}
+@media (max-width:640px){.pace{grid-template-columns:1fr}}
+
+.meters{display:grid;gap:12px}
+.meter .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px}
+.meter .top b{font-family:var(--serif);font-size:26px;font-weight:500}
+.meter .t{color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:#090b10;border:1px solid var(--line2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8d7340,#e0c27a,#f6e7c4);transition:width .35s}
+.bar i.food{background:linear-gradient(90deg,#1d6a62,#7fd8c8)}
+.bar i.over{background:linear-gradient(90deg,#8a3030,#e07a7a)}
+.note{font-size:12px;color:var(--muted);margin-top:5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line2);border-radius:10px;padding:6px 10px;font-size:12.5px;background:var(--bg2)}
+.chip b{color:var(--gold2)}
+details.bd summary{cursor:pointer;color:var(--muted);font-size:13px}
+.bd table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.bd td{padding:5px 0;border-top:1px solid var(--line);vertical-align:top}
+.bd td:last-child{text-align:right;white-space:nowrap;color:var(--gold2)}
+
+.day{margin:22px 0 8px;display:flex;align-items:baseline;gap:12px}
+.day h2{font-family:var(--serif);font-weight:500;font-size:34px;margin:0}
+.day .dt{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.slot{margin:0 0 18px;scroll-margin-top:calc(var(--sticky) + 12px)}
+.slot-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;margin:0 2px 8px}
+.slot-h h3{margin:0;font-size:18px;font-weight:680}
+.slot-h .tm{color:var(--gold);font-size:12px;font-weight:680;letter-spacing:.04em}
+.slot-h .hint{color:var(--dim);font-size:11.5px;text-align:right}
+.cards{display:grid;gap:10px}
+.opt{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 13px 11px;transition:border-color .16s, transform .16s}
+.opt:hover{transform:translateY(-1px)}
+.opt.win{border-color:rgba(224,194,122,.55)}
+.opt.mine{box-shadow:0 0 0 1px var(--gold) inset}
+.opt .row1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.opt .row1 > div:first-child{min-width:0}
+.opt h4{margin:0;font-size:16px;font-weight:680;line-height:1.25}
+.opt .venue{color:var(--muted);font-size:12.5px;margin-top:2px}
+.opt .price{text-align:right;white-space:nowrap;flex:0 0 auto}
+.opt .price b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--gold2)}
+.opt .price small{display:block;color:var(--dim);font-size:10.5px}
+.opt .vibe{color:#ddd6c8;font-size:13px;margin:7px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.b{font-size:10.5px;font-weight:680;padding:2px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--muted)}
+.b.ok{color:var(--emerald);border-color:rgba(61,204,142,.4)}
+.b.warn{color:var(--amber);border-color:rgba(226,177,90,.45)}
+.b.hot{color:#ffb4d2;border-color:rgba(240,160,196,.5)}
+.b.sean{color:#ffe7a3;border-color:rgba(224,194,122,.6);background:rgba(224,194,122,.08)}
+.b.kind{color:#d7c8ff;border-color:rgba(170,140,255,.4)}
+.vbar{height:4px;border-radius:999px;background:#0b0d12;margin-top:10px;overflow:hidden}
+.vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1e6b4a,var(--emerald));border-radius:999px}
+.opt.win .vbar i{background:linear-gradient(90deg,#8d7340,var(--gold2))}
+.foot{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tally{display:flex;align-items:center;gap:6px;flex:1;min-width:0;flex-wrap:wrap}
+.tally .n{font-weight:680}
+.npills{display:flex;flex-wrap:wrap;gap:4px}
+.npill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 8px 2px 3px;background:color-mix(in srgb, var(--c) 16%, #12141a);border:1px solid color-mix(in srgb, var(--c) 55%, transparent);font-size:11.5px;font-weight:680;color:var(--ink)}
+.npill i{width:8px;height:8px;border-radius:50%;background:var(--c);display:block;margin-left:4px}
+.nobody{color:var(--dim);font-size:12px}
+.status{font-size:10px;font-weight:680;letter-spacing:.12em;border-radius:6px;padding:3px 6px}
+.status.lead{background:var(--gold);color:#1a1406}
+.status.tie{background:transparent;color:var(--amber);border:1px solid rgba(226,177,90,.6)}
+.opt a.lnk{font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--dim);white-space:nowrap}
+.vote{border:1px solid var(--gold-dim);background:transparent;color:var(--gold2);border-radius:999px;padding:7px 14px;font-weight:680;font-size:13px;cursor:pointer;min-width:84px}
+.vote.on{background:linear-gradient(180deg,#f3e2b3,#d7b56a);color:#1a1406;border-color:#f3e2b3}
+.vote:active{transform:scale(.97)}
+
+.notes{display:grid;gap:10px}
+.nrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center}
+.nrow .nm{display:flex;align-items:center;gap:7px;font-weight:680;font-size:13.5px;min-width:0}
+.nrow .two{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
+.nrow input{width:100%;min-width:0;background:#0b0d12;border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:9px 10px;font-size:14px}
+@media (max-width:520px){.nrow,.nrow .two{grid-template-columns:1fr}}
+
+.cal-note{color:var(--muted);font-size:13px;margin:0 0 12px}
+.cal-board{display:grid;grid-template-columns:54px repeat(3,minmax(0,1fr));gap:8px 8px;align-items:start;min-width:0}
+.hd{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.15;padding:0 2px 4px}
+.hd small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:680}
+.axis,.col{position:relative;height:calc(var(--hours) * var(--hour));border-radius:12px}
+.axis{color:var(--dim);font-size:10px;font-weight:680;letter-spacing:.04em}
+.axis span,.axis-mini span{position:absolute;left:0;transform:translateY(-50%);white-space:nowrap}
+.col{background:rgba(255,255,255,.02);border:1px solid var(--line);
+  background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px var(--hour))}
+.col{overflow:hidden}
+.block{position:absolute;overflow:hidden;border-radius:10px;padding:6px 7px;border:1px solid rgba(224,194,122,.35);background:rgba(19,22,29,.92);cursor:pointer;text-align:left;color:inherit;min-width:0;font:inherit;display:block}
+.block:hover{border-color:var(--gold2);z-index:2}
+.block .tm{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:680}
+.block .tt{font-size:12.5px;font-weight:680;line-height:1.2;margin-top:2px}
+.block .meta{font-size:11px;color:var(--muted);margin-top:3px}
+.block .npills{margin-top:4px}
+.block.empty{border-style:dashed;color:var(--dim);cursor:pointer}
+.flight{position:absolute;left:4px;right:4px;border-top:1px dashed var(--emerald);color:var(--emerald);font-size:10px;font-weight:680;letter-spacing:.06em;text-transform:uppercase;padding-top:3px;pointer-events:none}
+.stack-day{display:none}
+@media (max-width:899px){
+  .cal-board{display:none}
+  .stack-day{display:block;margin:0 0 16px}
+  .stack-day h3{font-family:var(--serif);font-weight:500;font-size:28px;margin:0 0 8px}
+  .stack-day h3 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:680}
+  .stack-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px}
+}
+
+.matrix-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.matrix{border-collapse:separate;border-spacing:0;min-width:640px;width:100%;font-size:13px}
+.matrix th,.matrix td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;min-width:130px}
+.matrix th{position:sticky;top:0;background:#161a22;font-weight:680;z-index:1}
+.matrix td.slot,.matrix th.slot{position:sticky;left:0;background:#141820;min-width:132px;z-index:2;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:680}
+.matrix th.slot{z-index:3}
+.matrix tr:last-child td{border-bottom:0}
+.matrix .pickline{font-weight:680;color:var(--ink);font-size:13px;text-transform:none;letter-spacing:0}
+.matrix .empty{color:var(--dim)}
+
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(7,8,12,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bottom .wrap{width:min(1180px,100%);display:block}
+.btn{width:100%;border-radius:14px;padding:13px 12px;font-weight:680;font-size:14.5px;cursor:pointer;border:1px solid var(--gold);background:linear-gradient(180deg,#f3e2b3,#d7b56a);color:#1a1406}
+.btn small{display:block;font-weight:560;font-size:11px;opacity:.75;margin-top:2px}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(12px);background:#f7f2e8;color:#16140f;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:680;opacity:0;transition:.25s;z-index:70;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{color:var(--dim);font-size:11.5px;text-align:center;margin:26px 0 8px;line-height:1.6}
+.tag{display:inline-block;font-size:10px;font-weight:680;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:6px;border:1px solid var(--line2);color:var(--muted)}
+.tag.tie{color:var(--amber);border-color:rgba(226,177,90,.5)}
+[hidden]{display:none !important}
+@media (max-width:720px){
+  .bar-top{flex-direction:column;align-items:stretch}
+  .syncrow{justify-content:space-between}
+  .hero{padding-top:26px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Wolfpack · Las Vegas</div>
+  <h1>Vegas</h1>
+  <div class="when">Dec 18–20</div>
+  <div class="steps">
+    <span><b>1.</b> Pick your name</span>
+    <span><b>2.</b> Vote on each slot</span>
+    <span><b>3.</b> Live weekend calendar updates for everyone</span>
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="wrap">
+    <div class="bar-top">
+      <div class="who-col">
+        <div class="lbl">Voting as</div>
+        <div class="pills" id="pills"></div>
+      </div>
+      <div class="syncrow">
+        <div class="sync" id="syncpill" role="status" aria-live="polite"><i></i><span id="synctext">Connecting…</span></div>
+        <button class="refresh" id="refresh" type="button">Refresh</button>
+      </div>
+    </div>
+    <div class="switch" id="switch" role="tablist">
+      <button type="button" data-view="vote" class="on">Vote</button>
+      <button type="button" data-view="cal">Calendar</button>
+      <button type="button" data-view="matrix">Who Voted What</button>
+    </div>
+    <div class="votingas" id="votingas"></div>
+  </div>
+</div>
+
+<div class="shell" id="shell">
+  <main class="main">
+    <div id="view-vote">
+      <section class="panel felt" id="pace">
+        <div class="kicker">Opening bet</div>
+        <h2>1 vs. 2 Club Nights</h2>
+        <p class="sub">One club night plus one chill night, or go hard both nights?</p>
+        <div class="pace" id="paceOpts"></div>
+      </section>
+      <section class="panel" id="budget">
+        <div class="kicker">Vaclav's target · $500 per person</div>
+        <h2>Entertainment &amp; Tickets Budget</h2>
+        <p class="sub">Winning shows, clubs, activities and late-night covers against $500 per person. Food is tracked separately.</p>
+        <div class="meters">
+          <div class="meter">
+            <div class="top"><span>Entertainment &amp; tickets</span><span><b id="entVal">$0</b> <span class="t">/ $500</span></span></div>
+            <div class="bar"><i id="entBar"></i></div>
+            <div class="note" id="entNote"></div>
+          </div>
+          <div class="meter">
+            <div class="top"><span>Food &amp; dining <span class="t">(estimates)</span></span><span><b id="foodVal">$0</b></span></div>
+            <div class="bar"><i class="food" id="foodBar"></i></div>
+            <div class="note">Not counted toward the $500. Meal prices are rough per-person estimates before tax and tip.</div>
+          </div>
+        </div>
+        <div class="chips" id="budgetChips"></div>
+        <details class="bd"><summary>Show breakdown</summary><table id="bdTable"></table></details>
+      </section>
+      <section class="panel mobile-summary" id="mobileSummary">
+        <div class="kicker">Live tally</div>
+        <h2>Winning so far</h2>
+        <ul class="mini" id="mobileLb"></ul>
+      </section>
+      <div id="slots"></div>
+      <section class="panel" id="notes">
+        <div class="kicker">Optional</div>
+        <h2>Budgets &amp; Notes</h2>
+        <p class="sub">A personal target or a note for the group. It syncs with your name.</p>
+        <div class="notes" id="notesList"></div>
+      </section>
+    </div>
+
+    <div id="view-cal" hidden>
+      <section class="panel">
+        <div class="kicker">Weekend</div>
+        <h2>Live calendar</h2>
+        <p class="cal-note">Mornings stay clear for the 3–4 AM recovery. The board runs <b>1 PM → 4 AM</b>. Tap a block to vote on that slot.</p>
+        <div id="calendar"></div>
+      </section>
+    </div>
+
+    <div id="view-matrix" hidden>
+      <section class="panel">
+        <div class="kicker">Every ballot</div>
+        <h2>Who Voted What</h2>
+        <p class="sub">Pace, all nine slots, budget target, and notes, side by side.</p>
+        <div class="matrix-wrap">
+          <table class="matrix" id="matrix"></table>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Prices were checked live on Wed Dec 16, 2026 and can change. Club entry isn't guaranteed after midnight, so get in line early.<br>
+      Everyone on this page shares one live board. Votes save on this phone immediately, then sync for the group.<br>
+      Nothing is booked from this page. ♠ What happens in Vegas gets voted on first ♠
+    </footer>
+  </main>
+  <aside class="sidebar" id="sidebar">
+    <div class="kicker">Live</div>
+    <h2>This weekend</h2>
+    <p class="sub">Leading pick in each slot, plus the $500 meter.</p>
+    <ul class="mini" id="sideLb"></ul>
+    <div class="side-bud">
+      <div class="meter">
+        <div class="top"><span>Entertainment</span><b id="sideEnt">$0</b></div>
+        <div class="bar"><i id="sideEntBar"></i></div>
+        <div class="note" id="sideEntNote"></div>
+      </div>
+      <div class="meter" style="margin-top:10px">
+        <div class="top"><span>Food, separate</span><b id="sideFood">$0</b></div>
+        <div class="bar"><i class="food" id="sideFoodBar"></i></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="bottom">
+  <div class="wrap">
+    <button class="btn" id="copySummary" type="button">Copy Summary for Group Chat<small>Winning schedule, budgets, and this page</small></button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+window.__errs = [];
+window.addEventListener("error", function(e){ window.__errs.push(String(e.message || e.error || "error")); });
+(function(){
+"use strict";
+
+var COLORS = {Nicolas:"#e0c27a", Vaclav:"#3dcc8e", Sean:"#f0a0c4", Shawn:"#8ec8ff"};
+var EXTRA_COLORS = ["#b79cff","#e2b15a","#ff8a65","#9ad7ff","#c5e86c"];
+var DEFAULT_VOTERS = ["Nicolas","Vaclav","Sean","Shawn"];
+var TARGET = 500;
+var LIVE_URL = "https://api.npoint.io/b6721f848b5e1705b0fb";
+var KEY = "wolfpack-vegas-vote-v2";
+var HOUR = 44;
+var AXIS0 = 13;
+var AXIS1 = 28;
+
+var STRIP = [
+  {id:"sapphire", t:"Sapphire", v:"Gentlemen's club · ~5–9 min from mid-Strip", time:"Tue–Sun 6 PM – late", p:40, pl:"cover ~$30–50",
+   vibe:"Huge, upscale topless club built for big groups. Free Sapphire limo pickup; VIP packages available.",
+   badges:[["Topless · full bar",""],["Free limo",""],["Business casual dress","warn"]], url:"https://sapphirelasvegas.com/", cat:"ent", kind:"Strip club"},
+  {id:"rhino", t:"Spearmint Rhino", v:"3340 S Highland Dr · just off the Strip", time:"Open 24 hours", p:50, pl:"cover ~$50 after 5 PM",
+   vibe:"Big-name flagship with a full bar and dining. Their free VIP car service includes free entry.",
+   badges:[["Topless · full bar",""],["Free entry w/ their ride","ok"],["Cover varies by night",""]], url:"https://spearmintrhinolv.com/", cat:"ent", kind:"Strip club"},
+  {id:"hippo", t:"Peppermint Hippo", v:"1531 S Las Vegas Blvd · on the Strip (south)", time:"Open 24 hours", p:30, pl:"walk-in ~$30",
+   vibe:"Party-forward, casual guys'-night room in the old Olympic Gardens. Closest to the Strip.",
+   badges:[["Topless · full bar",""],["Free transport 7 PM–5 AM",""],["Closest to Strip","ok"]], url:"https://thepepperminthippo.com/las-vegas", cat:"ent", kind:"Strip club"},
+  {id:"treasures", t:"Treasures", v:"Near the Strip · ~7–12 min ride", time:"8 PM – 6 AM", p:45, pl:"walk-in ~$30–60",
+   vibe:"Upscale topless club with its own steakhouse. Free round-trip limo through partner deals.",
+   badges:[["Topless · full bar",""],["Steakhouse inside",""],["Free limo",""]], url:"https://treasureslasvegas.com/", cat:"ent", kind:"Strip club"},
+  {id:"palomino", t:"Palomino Club", v:"N Las Vegas · ~15–20 min from the Strip", time:"Fri & Sat 6 PM – 6 AM", p:36, pl:"$36 + $30 drinks if not on their ride",
+   vibe:"Old-school Vegas (since 1969) and the only fully nude club in Vegas with a full bar. Free ride there and back means no cover.",
+   badges:[["Fully nude + full bar","hot"],["No cover w/ free ride","ok"],["Casual dress",""]], url:"https://palominolv.com/", cat:"ent", kind:"Strip club"}
+];
+function stripOpts(day){ return STRIP.map(function(s){ var o = Object.assign({}, s); o.id = day + "-" + s.id; return o; }); }
+
+var SLOTS = [
+ {id:"fri-dinner", day:"fri", title:"Friday Dinner", time:"7:00 – 9:00 PM", hint:"Nicolas's birthday dinner", opts:[
+  {id:"fd-cut", t:"CUT by Wolfgang Puck", v:"Palazzo · modern steakhouse", time:"Open 7:00, 7:15, 7:45–9:00 PM", p:180, pl:"$$$$ · est.", vibe:"Sleek, relaxed steak room. Sean called it the less-fancy steakhouse.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.sevenrooms.com/explore/cutlasvegas/reservations/create/search/", cat:"food"},
+  {id:"fd-bacch", t:"Bacchanal Buffet", v:"Caesars Palace · buffet", time:"Every 15 min, 7:00–9:30 PM", p:92, pl:"weekend dinner", vibe:"The big Vegas buffet, good if the guys want to feast before the night.", badges:[["Card hold","warn"],["Open for 4","ok"]], url:"https://www.opentable.com/r/bacchanal-buffet-caesars-palace-las-vegas", cat:"food"},
+  {id:"fd-bouchon", t:"Bouchon", v:"Venetian · French bistro", time:"Every 15 min, 7:00–9:45 PM", p:110, pl:"$$$ · est.", vibe:"Relaxed French bistro right at the Venetian.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.sevenrooms.com/reservations/bouchonlasvegas", cat:"food"},
+  {id:"fd-stk", t:"STK", v:"Cosmopolitan · steakhouse", time:"Every 15 min, 6:30–9:30 PM", p:140, pl:"$$$ · est.", vibe:"Steakhouse with a lounge vibe and DJ.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.opentable.com/r/stk-las-vegas", cat:"food"},
+  {id:"fd-joes", t:"Joe's Seafood", v:"Forum Shops · steak & seafood", time:"6:30, 7:00, 7:30, 8:00, 8:30, 9:00 PM", p:130, pl:"$$$ · est.", vibe:"Classic, easygoing steak and seafood.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.opentable.com/r/joes-seafood-prime-steak-and-stone-crab-las-vegas", cat:"food"},
+  {id:"fd-catch", t:"Catch", v:"Aria · seafood", time:"7:15–9:30 PM", p:150, pl:"$$$ · est.", vibe:"Lively seafood spot with a scene.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.sevenrooms.com/reservations/catchlv", cat:"food"}
+ ]},
+ {id:"fri-show", day:"fri", title:"Friday Show / Activity", time:"8:00 – 11:00 PM", hint:"Chill-night options", opts:[
+  {id:"fs-o", t:"Cirque du Soleil \"O\"", v:"Bellagio · water stage, 90 min", time:"9:00 PM", p:162, pl:"incl. fees", vibe:"The full polished Cirque spectacle. Sean's pick for the chill-night show.", badges:[["Available","ok"],["Sean's show pick","sean"]], url:"https://www.vegas.com/shows/cirque-du-soleil/o-las-vegas/", cat:"ent"},
+  {id:"fs-abs", t:"Absinthe", v:"Caesars Palace · 18+, 80 min", time:"9:00 PM or 11:00 PM", p:160, pl:"9 PM · 11 PM $164", vibe:"Rowdy, adult circus-comedy in an intimate tent.", badges:[["Available","ok"],["18+",""]], url:"https://www.caesars.com/caesars-palace/shows/absinthe/", cat:"ent"},
+  {id:"fs-blue", t:"Blue Man Group", v:"Luxor · 90 min", time:"8:00 PM", p:64, pl:"incl. fees", vibe:"Loud, fun, easy crowd-pleaser.", badges:[["Available","ok"],["Budget pick",""]], url:"https://www.vegas.com/shows/production/blue-man-group-las-vegas/", cat:"ent"},
+  {id:"fs-mj", t:"Cirque du Soleil MJ ONE", v:"Mandalay Bay", time:"9:00 PM", p:120, pl:"incl. fees", vibe:"Michael Jackson hits with Cirque acrobatics.", badges:[["Available","ok"]], url:"https://www.vegas.com/shows/cirque-du-soleil/michael-jackson-las-vegas/", cat:"ent"},
+  {id:"fs-jeezy", t:"Jeezy: Legend of the Snowman", v:"PH Live · Planet Hollywood", time:"8:00 PM", p:118, pl:"resale from", vibe:"Hip-hop holiday concert.", badges:[["Resale","warn"]], url:"https://www.ticketmaster.com/jeezy-tickets/artist/973006", cat:"ent"},
+  {id:"fs-topgolf", t:"Topgolf", v:"4627 Koval · heated bays", time:"Open until 1 AM", p:30, pl:"~$90/bay-hr split 3 ways", vibe:"Chill, competitive swinging with drinks. Easy to talk over.", badges:[["Price unconfirmed","warn"],["Chill option",""]], url:"https://topgolf.com/us/las-vegas/", cat:"ent"},
+  {id:"fs-helis", t:"Night helicopter over the Strip", v:"Maverick · 10–12 min flight", time:"Evening slots", p:139, pl:"from", vibe:"Lights of the Strip from the air.", badges:[["Slots not checked","warn"],["Free cancel 72 h",""]], url:"https://www.maverickhelicopter.com/las-vegas/experiences/las-vegas-nights-tour", cat:"ent"}
+ ]},
+ {id:"fri-late", day:"fri", title:"Friday Late Night: Clubs & Strip Clubs", time:"10:30 PM – 4:00 AM", hint:"Clubs: be in line before midnight", late:true, opts:[
+  {id:"fl-lema", t:"LEMA at Marquee", v:"Cosmopolitan · nightclub", time:"Doors 10:30 PM", p:20, pl:"from + fees", vibe:"House-leaning night. Sean's Friday club pick.", badges:[["Available","ok"],["Sean's pick","sean"],["House",""]], url:"https://tickets.taogroup.com/e/marquee-nightclub-las-vegas-12-18-2026/tickets", cat:"ent", kind:"Club"},
+  {id:"fl-liv", t:"Four Color Zack at LIV", v:"Fontainebleau · nightclub", time:"Doors 10:30 PM", p:38.09, pl:"men", vibe:"LIV leans house.", badges:[["In stock","ok"],["House",""]], url:"https://www.livnightclub.com/las-vegas/event/EVE-LTRGM3/four-color-zack/", cat:"ent", kind:"Club"},
+  {id:"fl-tao", t:"DJ Buza at TAO", v:"Venetian · nightclub", time:"Doors 10:30 PM", p:10, pl:"from + fees", vibe:"Cheapest club, inside the Venetian.", badges:[["Available","ok"],["Budget pick",""]], url:"https://tickets.taogroup.com/e/tao-nightclub-las-vegas-12-18-2026/tickets", cat:"ent", kind:"Club"},
+  {id:"fl-hak", t:"DJ E-Rock at Hakkasan", v:"MGM Grand · nightclub", time:"Doors 10:30 PM", p:20, pl:"from + fees", vibe:"Big multi-level club.", badges:[["Available","ok"]], url:"https://tickets.taogroup.com/e/hakkasan-nightclub-las-vegas-12-18-2026/tickets", cat:"ent", kind:"Club"},
+  {id:"fl-omnia", t:"Steve Aoki at OMNIA", v:"Caesars Palace · nightclub", time:"Doors 10:30 PM · Aoki ~1 AM", p:50, pl:"from incl. fees", vibe:"Big-room EDM headliner.", badges:[["Sellout risk","hot"],["Price went up","warn"],["Sean: not a fan of Aoki","sean"]], url:"https://tickets.taogroup.com/e/omnia-las-vegas-12-18-2026/tickets", cat:"ent", kind:"Club"}
+ ].concat(stripOpts("fl"))},
+ {id:"sat-lunch", day:"sat", title:"Saturday Late Brunch / Lunch", time:"1:00 – 3:00 PM", hint:"Sleep in first", opts:[
+  {id:"sl-bacch", t:"Bacchanal Buffet", v:"Caesars Palace · crab brunch", time:"Every 15 min, 1:00–3:00 PM", p:87, pl:"weekend brunch", vibe:"Sean's must: \"Def Bacchanal for lunch Saturday.\"", badges:[["Card hold","warn"],["Open for 4","ok"],["Sean's pick","sean"]], url:"https://www.opentable.com/r/bacchanal-buffet-caesars-palace-las-vegas", cat:"food"},
+  {id:"sl-stk", t:"STK", v:"Cosmopolitan · steakhouse", time:"Every 15 min, 1:30–3:00 PM", p:140, pl:"$$$ · est.", vibe:"Steakhouse lunch.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.opentable.com/r/stk-las-vegas", cat:"food"},
+  {id:"sl-joes", t:"Joe's Seafood", v:"Forum Shops", time:"1:30, 2:00, 2:30, 3:00 PM", p:130, pl:"$$$ · est.", vibe:"Relaxed seafood and steaks.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.opentable.com/r/joes-seafood-prime-steak-and-stone-crab-las-vegas", cat:"food"},
+  {id:"sl-del", t:"Delmonico Steakhouse", v:"Venetian · classic steakhouse", time:"1:30 PM only", p:150, pl:"$$$ · est.", vibe:"Old-school, dressier steakhouse.", badges:[["No card needed","ok"],["One slot","warn"]], url:"https://www.opentable.com/r/delmonico-steakhouse-las-vegas", cat:"food"},
+  {id:"sl-bouchon", t:"Bouchon brunch", v:"Venetian · French bistro", time:"1:00, 1:15, 1:30, 1:45 PM", p:90, pl:"$$$ · est.", vibe:"Brunch ends 1:45 PM.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.sevenrooms.com/reservations/bouchonlasvegas", cat:"food"}
+ ]},
+ {id:"sat-aft", day:"sat", title:"Saturday Afternoon Activity", time:"2:00 – 6:00 PM", hint:"", opts:[
+  {id:"sa-sphere", t:"Wizard of Oz at Sphere", v:"Sphere · 75 min", time:"5:00 PM (ends ~6:15)", p:135, pl:"5 PM, all-in", vibe:"The giant wraparound screen. Sean's afternoon pick.", badges:[["Available","ok"],["Sean's pick","sean"]], url:"https://www.thesphere.com/shows/wizard-of-oz-experience", cat:"ent"},
+  {id:"sa-guns", t:"Machine Guns Vegas", v:"Indoor range · outdoor desert from $199", time:"Open 10 AM – 6 PM", p:109, pl:"indoor from", vibe:"Nicolas's suggestion: \"Machine guns would be a good experience.\"", badges:[["Nicolas's idea","sean"],["Book a slot",""]], url:"https://machinegunsvegas.com/", cat:"ent"},
+  {id:"sa-omega", t:"Omega Mart", v:"AREA15 · immersive art", time:"Slots 1:00–4:40 PM", p:60, pl:"~$57–66 incl.", vibe:"Weird, trippy walk-through art world. Allow 2–3 h.", badges:[["All slots in stock","ok"]], url:"https://area15.com/omega-mart/", cat:"ent"},
+  {id:"sa-dayclub", t:"Marquee Dayclub Dome", v:"Cosmopolitan · DJ Vice", time:"11 AM – 6 PM · main set ~3 PM", p:20, pl:"from + fees", vibe:"Heated pool party. Pool attire.", badges:[["Available","ok"]], url:"https://tickets.taogroup.com/e/marquee-dayclub-las-vegas-12-19-2026/tickets", cat:"ent"},
+  {id:"sa-topgolf", t:"Topgolf", v:"4627 Koval · heated bays", time:"Afternoon", p:30, pl:"per bay-hr, split", vibe:"Chill competition with drinks.", badges:[["Price unconfirmed","warn"]], url:"https://topgolf.com/us/las-vegas/", cat:"ent"},
+  {id:"sa-f1", t:"F1 Arcade", v:"Forum Shops · racing sims", time:"Open 10 AM – 12 AM", p:59, pl:"3 races + drink", vibe:"Head-to-head racing sims.", badges:[["Walk-in friendly",""]], url:"https://f1arcade.com/us/las-vegas", cat:"ent"},
+  {id:"sa-heli", t:"Maverick helicopter", v:"Strip flight", time:"Day slots", p:139, pl:"from", vibe:"See the Strip and desert from above.", badges:[["Slots not checked","warn"]], url:"https://www.maverickhelicopter.com/las-vegas/", cat:"ent"}
+ ]},
+ {id:"sat-dinner", day:"sat", title:"Saturday Dinner", time:"6:30 – 9:00 PM", hint:"", opts:[
+  {id:"sd-cut", t:"CUT by Wolfgang Puck", v:"Palazzo · modern steakhouse", time:"7:30–9:00 PM (no 7:30 for 4)", p:180, pl:"$$$$ · est.", vibe:"Relaxed, sleek steak room. Sean's dinner pick.", badges:[["No card needed","ok"],["Sean's pick","sean"]], url:"https://www.sevenrooms.com/explore/cutlasvegas/reservations/create/search/", cat:"food"},
+  {id:"sd-del", t:"Delmonico Steakhouse", v:"Venetian", time:"7:30, 8:00, 8:30, 9:00 PM for 4", p:150, pl:"$$$ · est.", vibe:"Classic, dressier steakhouse.", badges:[["No card needed","ok"]], url:"https://www.opentable.com/r/delmonico-steakhouse-las-vegas", cat:"food"},
+  {id:"sd-stk", t:"STK", v:"Cosmopolitan", time:"Every 15 min, 6:15–9:30 PM", p:140, pl:"$$$ · est.", vibe:"Steakhouse with a lounge vibe.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.opentable.com/r/stk-las-vegas", cat:"food"},
+  {id:"sd-joes", t:"Joe's Seafood", v:"Forum Shops", time:"7:30, 8:00, 8:30, 9:00 PM", p:130, pl:"$$$ · est.", vibe:"Easygoing steak and seafood.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.opentable.com/r/joes-seafood-prime-steak-and-stone-crab-las-vegas", cat:"food"},
+  {id:"sd-bouchon", t:"Bouchon", v:"Venetian · French bistro", time:"Every 15 min, 6:30–9:45 PM", p:110, pl:"$$$ · est.", vibe:"Relaxed French bistro.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.sevenrooms.com/reservations/bouchonlasvegas", cat:"food"},
+  {id:"sd-bacch", t:"Bacchanal Buffet", v:"Caesars Palace", time:"6:15–9:30 PM (no 7:00)", p:92, pl:"weekend dinner", vibe:"Buffet dinner.", badges:[["Card hold","warn"],["Open for 4","ok"]], url:"https://www.opentable.com/r/bacchanal-buffet-caesars-palace-las-vegas", cat:"food"},
+  {id:"sd-catch", t:"Catch", v:"Aria · seafood", time:"7:15–9:30 PM", p:150, pl:"$$$ · est.", vibe:"Lively seafood spot.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.sevenrooms.com/reservations/catchlv", cat:"food"},
+  {id:"sd-tao", t:"TAO Asian Bistro", v:"Venetian", time:"6:30–9:30 PM", p:110, pl:"$$$ · est.", vibe:"Big, buzzy Asian menu.", badges:[["No card needed","ok"]], url:"https://www.opentable.com/r/tao-asian-bistro-las-vegas", cat:"food"}
+ ]},
+ {id:"sat-show", day:"sat", title:"Saturday Evening Show", time:"7:00 – 11:00 PM", hint:"Chill-night options", opts:[
+  {id:"ss-o", t:"Cirque du Soleil \"O\"", v:"Bellagio · 90 min", time:"9:00 PM", p:204, pl:"incl. fees", vibe:"Polished water-stage Cirque spectacle.", badges:[["Available","ok"]], url:"https://www.vegas.com/shows/cirque-du-soleil/o-las-vegas/", cat:"ent"},
+  {id:"ss-abs", t:"Absinthe", v:"Caesars Palace · 18+", time:"7:00, 9:00 or 11:00 PM", p:160, pl:"11 PM $164", vibe:"Rowdy, adult circus-comedy.", badges:[["Available","ok"],["18+",""]], url:"https://www.caesars.com/caesars-palace/shows/absinthe/", cat:"ent"},
+  {id:"ss-shin", t:"Shin Lim", v:"Palazzo · magic", time:"7:30 PM", p:64, pl:"incl. fees", vibe:"Close-up magic champion.", badges:[["Few seats left","warn"]], url:"https://www.vegas.com/shows/", cat:"ent"},
+  {id:"ss-piff", t:"Piff the Magic Dragon", v:"Flamingo · comedy magic", time:"7:00 PM", p:44, pl:"incl. fees", vibe:"Deadpan comedy magic. Cheapest show.", badges:[["Available","ok"],["Budget pick",""]], url:"https://www.vegas.com/shows/", cat:"ent"},
+  {id:"ss-blue", t:"Blue Man Group", v:"Luxor", time:"8:00 PM", p:69, pl:"incl. fees", vibe:"Loud, fun crowd-pleaser.", badges:[["Available","ok"]], url:"https://www.vegas.com/shows/production/blue-man-group-las-vegas/", cat:"ent"},
+  {id:"ss-sphere8", t:"Wizard of Oz at Sphere", v:"Sphere · 75 min", time:"8:00 PM", p:140, pl:"approx.", vibe:"Evening showing if the afternoon doesn't work.", badges:[["Available","ok"]], url:"https://www.thesphere.com/shows/wizard-of-oz-experience", cat:"ent"},
+  {id:"ss-lindsey", t:"Lindsey Stirling", v:"Venetian · concert", time:"7:00 PM", p:145, pl:"incl. fees", vibe:"Dancing violinist concert.", badges:[["Available","ok"]], url:"https://www.vegas.com/shows/concerts/lindsey-stirling-las-vegas/", cat:"ent"},
+  {id:"ss-topgolf", t:"Topgolf", v:"4627 Koval · heated bays", time:"Open until 1 AM", p:30, pl:"~$90/bay-hr split", vibe:"Sean's chill-night option.", badges:[["Price unconfirmed","warn"],["Chill option",""]], url:"https://topgolf.com/us/las-vegas/", cat:"ent"}
+ ]},
+ {id:"sat-late", day:"sat", title:"Saturday Late Night: Clubs & Strip Clubs", time:"10:30 PM – 4:00 AM", hint:"Clubs: be in line before midnight", late:true, opts:[
+  {id:"tl-liv", t:"Sam Feldt at LIV", v:"Fontainebleau · nightclub", time:"Doors 10:30 PM", p:38.09, pl:"men", vibe:"Melodic and tropical house. Sean's Saturday club pick.", badges:[["In stock","ok"],["Sean's pick","sean"],["House",""]], url:"https://www.livnightclub.com/las-vegas/event/EVE-0KD8HU/sam-feldt/", cat:"ent", kind:"Club"},
+  {id:"tl-omnia", t:"ILLENIUM at OMNIA", v:"Caesars Palace · nightclub", time:"Doors 10:30 PM", p:50, pl:"from incl. fees", vibe:"Big Saturday headliner.", badges:[["Sellout risk","hot"]], url:"https://tickets.taogroup.com/e/omnia-las-vegas-12-19-2026/tickets", cat:"ent", kind:"Club"},
+  {id:"tl-marq", t:"Mike Attack at Marquee", v:"Cosmopolitan · nightclub", time:"Doors 10:30 PM", p:20, pl:"from + fees", vibe:"House-leaning room.", badges:[["Available","ok"]], url:"https://tickets.taogroup.com/e/marquee-nightclub-las-vegas-12-19-2026/tickets", cat:"ent", kind:"Club"},
+  {id:"tl-tao", t:"DJ Shift at TAO", v:"Venetian · nightclub", time:"Doors 10:30 PM", p:10, pl:"from + fees", vibe:"Cheapest club, inside the Venetian.", badges:[["Available","ok"],["Budget pick",""]], url:"https://tickets.taogroup.com/e/tao-nightclub-las-vegas-12-19-2026/tickets", cat:"ent", kind:"Club"},
+  {id:"tl-hak", t:"Nitrane at Hakkasan", v:"MGM Grand · nightclub", time:"Doors 10:30 PM", p:20, pl:"from + fees", vibe:"Big multi-level club.", badges:[["Available","ok"]], url:"https://tickets.taogroup.com/e/hakkasan-nightclub-las-vegas-12-19-2026/tickets", cat:"ent", kind:"Club"}
+ ].concat(stripOpts("tl"))},
+ {id:"sun", day:"sun", title:"Sunday Chill Brunch & Afternoon", time:"1:00 – 4:15 PM", hint:"Leave for airport ~4:15 PM · flight 6:10 PM", opts:[
+  {id:"su-chill", t:"Chill Sunday", v:"Late brunch + casino floor / roulette", time:"1:00–4:15 PM", p:0, pl:"brunch only", vibe:"No plans, just recover and hang. Sean's Sunday pick.", badges:[["Sean's pick","sean"],["Relaxed",""]], url:"", cat:"food"},
+  {id:"su-bacch", t:"Bacchanal Buffet brunch", v:"Caesars Palace", time:"Every 15 min, 1:00–3:00 PM", p:87, pl:"weekend brunch", vibe:"Big brunch before flying out.", badges:[["Card hold","warn"],["Open for 4","ok"]], url:"https://www.opentable.com/r/bacchanal-buffet-caesars-palace-las-vegas", cat:"food"},
+  {id:"su-bouchon", t:"Bouchon brunch", v:"Venetian · French bistro", time:"1:00, 1:15, 1:30, 1:45 PM", p:90, pl:"$$$ · est.", vibe:"Relaxed brunch at the Venetian.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.sevenrooms.com/reservations/bouchonlasvegas", cat:"food"},
+  {id:"su-joes", t:"Joe's Seafood brunch", v:"Forum Shops", time:"1:00, 1:30, 2:00, 2:30 PM", p:100, pl:"$$$ · est.", vibe:"Easy brunch.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.opentable.com/r/joes-seafood-prime-steak-and-stone-crab-las-vegas", cat:"food"},
+  {id:"su-stk", t:"STK brunch", v:"Cosmopolitan", time:"Every 15 min, 1:00–3:00 PM", p:100, pl:"$$$ · est.", vibe:"Steakhouse brunch.", badges:[["No card needed","ok"],["Open for 4","ok"]], url:"https://www.opentable.com/r/stk-las-vegas", cat:"food"},
+  {id:"su-sphere", t:"Wizard of Oz at Sphere", v:"Sphere · 75 min", time:"2:00 PM (ends ~3:15)", p:144, pl:"approx.", vibe:"One last show, only if brunch is early or skipped.", badges:[["Tight before flight","warn"]], url:"https://www.thesphere.com/shows/wizard-of-oz-experience", cat:"ent"},
+  {id:"su-f1", t:"F1 Arcade", v:"Forum Shops", time:"Afternoon", p:59, pl:"3 races + drink", vibe:"Quick racing-sim session near the Venetian.", badges:[[]], url:"https://f1arcade.com/us/las-vegas", cat:"ent"}
+ ]}
+];
+
+var DAYS = {
+  fri:["Friday","Dec 18 · Nicolas's B-Day"],
+  sat:["Saturday","Dec 19"],
+  sun:["Sunday","Dec 20 · Fly Home 6:10 PM"]
+};
+var SPANS = {
+  "fri-dinner":[19,21], "fri-show":[20,23], "fri-late":[22.5,28],
+  "sat-lunch":[13,15], "sat-aft":[14,18], "sat-dinner":[18.5,21], "sat-show":[19,23], "sat-late":[22.5,28],
+  "sun":[13,16.25]
+};
+
+var SEED = {
+  Sean: { pace:"one", votes:{
+      "fri-late":["fl-lema"], "sat-late":["tl-liv"],
+      "fri-show":["fs-o","fs-abs","fs-topgolf"], "sat-show":["ss-o","ss-abs","ss-topgolf"],
+      "sat-aft":["sa-sphere"], "sat-lunch":["sl-bacch"], "sat-dinner":["sd-cut"], "sun":["su-chill"] },
+    note:"Prefers 1 club night, defers to Nick. Not into Steve Aoki / big-room EDM; likes house. Interested in a strip club.", budget:"", updatedAt:1 },
+  Vaclav: { pace:"both", votes:{}, note:"Proposed a $500/person budget for entertainment & tickets.", budget:"500", updatedAt:1 },
+  Nicolas: { pace:null, votes:{ "sat-aft":["sa-guns"] }, note:"", budget:"", updatedAt:1 }
+};
+
+var state = { voters:{}, order:DEFAULT_VOTERS.slice() };
+var me = null;
+var view = "vote";
+var syncMode = "connecting";
+var lastSyncAt = 0;
+var saveChain = Promise.resolve();
+var saves = 0;
+var saveInFlight = 0;
+var readyResolve;
+var ready = new Promise(function(r){ readyResolve = r; });
+var booted = false;
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function seedState(){
+  var s = { voters:{}, order:DEFAULT_VOTERS.slice() };
+  Object.keys(SEED).forEach(function(n){ s.voters[n] = normVoter(clone(SEED[n])); });
+  return s;
+}
+function normVoter(v){
+  v = v || {};
+  var updated = +v.updatedAt || +v.ts || 0;
+  var pace = (v.pace === "one" || v.pace === "both") ? v.pace : null;
+  var votes = {};
+  var src = v.votes && typeof v.votes === "object" ? v.votes : {};
+  Object.keys(src).forEach(function(k){ if (Array.isArray(src[k])) votes[k] = src[k].slice(); });
+  return { pace:pace, votes:votes, note: typeof v.note === "string" ? v.note : "", budget: v.budget == null ? "" : String(v.budget), updatedAt: updated };
+}
+function loadLocal(){ try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ return null; } }
+function saveLocal(){ try { localStorage.setItem(KEY, JSON.stringify({ order: state.order, voters: state.voters })); } catch(e){} }
+function color(n){ if (COLORS[n]) return COLORS[n]; var i = state.order.indexOf(n); return EXTRA_COLORS[(i < 0 ? 0 : i) % EXTRA_COLORS.length]; }
+function initials(n){ var p = String(n || "").trim().split(/\s+/); return ((p.length > 1 ? p[0][0] + p[1][0] : String(n).slice(0,2)) || "?").toUpperCase(); }
+function money(x){ if (!x) return "Free"; var c = Math.round(x * 100) / 100; if (Math.abs(c - Math.round(c)) < 0.001) return "$" + Math.round(c).toLocaleString("en-US"); return "$" + c.toFixed(2); }
+function voter(n){ if (!state.voters[n]) state.voters[n] = normVoter({}); return state.voters[n]; }
+function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2200); }
+function slotById(id){ return SLOTS.filter(function(s){ return s.id === id; })[0]; }
+function optById(slot, id){ return (slot.opts || []).filter(function(o){ return o.id === id; })[0]; }
+function slotLabel(s){ return { "fri-dinner":"Fri · Dinner","fri-show":"Fri · Show","fri-late":"Fri · Late","sat-lunch":"Sat · Lunch","sat-aft":"Sat · Afternoon","sat-dinner":"Sat · Dinner","sat-show":"Sat · Evening","sat-late":"Sat · Late","sun":"Sun · Day" }[s.id]; }
+function namedPills(names){
+  if (!names || !names.length) return '<span class="nobody">No votes yet</span>';
+  return '<span class="npills">' + names.map(function(n){ return '<span class="npill" style="--c:' + color(n) + '"><i></i>' + esc(n) + '</span>'; }).join("") + '</span>';
+}
+function ensureOrder(n){ if (state.order.indexOf(n) < 0) state.order.push(n); }
+
+function tally(slot){
+  return slot.opts.map(function(o){
+    var vs = state.order.filter(function(n){ var v = state.voters[n]; return v && (v.votes[slot.id] || []).indexOf(o.id) >= 0; });
+    return { opt:o, voters:vs, n:vs.length };
+  });
+}
+function winners(slot){
+  var t = tally(slot), max = 0;
+  t.forEach(function(x){ if (x.n > max) max = x.n; });
+  if (!max) return { max:0, list:[] };
+  return { max:max, list:t.filter(function(x){ return x.n === max; }) };
+}
+function paceTally(){
+  var r = { one:[], both:[] };
+  state.order.forEach(function(n){ var v = state.voters[n]; if (v && v.pace) r[v.pace].push(n); });
+  return r;
+}
+function paceWinner(){
+  var r = paceTally();
+  if (r.one.length > r.both.length) return "one";
+  if (r.both.length > r.one.length) return "both";
+  return null;
+}
+function clubNight(){
+  var f = winners(slotById("fri-late")).max;
+  var s = winners(slotById("sat-late")).max;
+  return s > f ? "sat-late" : "fri-late";
+}
+function budgetCalc(){
+  var pw = paceWinner(), cn = clubNight();
+  var ent = 0, food = 0, rows = [];
+  SLOTS.forEach(function(s){
+    var w = winners(s);
+    if (!w.list.length) return;
+    var chill = pw === "one" && s.late && s.id !== cn;
+    var avg = w.list.reduce(function(a,x){ return a + (x.opt.p || 0); }, 0) / w.list.length;
+    var cat = w.list[0].opt.cat;
+    var name = w.list.map(function(x){ return x.opt.t; }).join(" / ");
+    if (chill) { rows.push({ s:s, name:name, p:avg, cat:cat, skip:true }); return; }
+    if (cat === "food") food += avg; else ent += avg;
+    rows.push({ s:s, name:name, p:avg, cat:cat });
+  });
+  return { ent:ent, food:food, rows:rows };
+}
+
+function normalizeRemote(remote){
+  var out = { order: [], voters: {} };
+  if (!remote || typeof remote !== "object" || Array.isArray(remote)) return out;
+  var order = Array.isArray(remote.order) ? remote.order : [];
+  order.forEach(function(n){ if (typeof n === "string" && n && out.order.indexOf(n) < 0) out.order.push(n); });
+  var voters = remote.voters && typeof remote.voters === "object" ? remote.voters : {};
+  Object.keys(voters).forEach(function(n){
+    out.voters[n] = normVoter(voters[n]);
+    if (out.order.indexOf(n) < 0) out.order.push(n);
+  });
+  DEFAULT_VOTERS.forEach(function(n){ if (out.order.indexOf(n) < 0) out.order.push(n); });
+  return out;
+}
+function mergeRemote(remote){
+  var inc = normalizeRemote(remote);
+  inc.order.forEach(function(n){ if (state.order.indexOf(n) < 0) state.order.push(n); });
+  Object.keys(inc.voters).forEach(function(n){
+    var iv = inc.voters[n];
+    var lv = state.voters[n];
+    if (n === me && lv && (lv.updatedAt || 0) > (iv.updatedAt || 0)) return;
+    if (!lv || (iv.updatedAt || 0) >= (lv.updatedAt || 0)) state.voters[n] = iv;
+  });
+}
+function remoteGet(){
+  return fetch(LIVE_URL + "?t=" + Date.now(), { method:"GET", cache:"no-store", headers:{ Accept:"application/json" } })
+    .then(function(r){ if (!r.ok) throw new Error("GET " + r.status); return r.json(); });
+}
+function remotePost(body){
+  return fetch(LIVE_URL, { method:"POST", cache:"no-store", headers:{ "Content-Type":"application/json", Accept:"application/json" }, body: JSON.stringify(body) })
+    .then(function(r){ if (!r.ok) throw new Error("POST " + r.status); return r.json(); });
+}
+function setSync(mode){
+  syncMode = mode;
+  var el = $("syncpill");
+  var text = $("synctext");
+  el.classList.remove("live","saving","offline");
+  if (mode === "saving") { el.classList.add("saving"); text.textContent = "Saving..."; return; }
+  if (mode === "offline") { el.classList.add("offline"); text.textContent = "Offline · saved on this phone"; return; }
+  el.classList.add("live");
+  var age = Math.max(0, Date.now() - lastSyncAt);
+  var label = "just now";
+  if (age >= 45000) label = Math.round(age / 60000) + "m ago";
+  else if (age >= 10000) label = Math.round(age / 1000) + "s ago";
+  text.textContent = "Live synced · " + label;
+}
+function applyFocus(){
+  /* restored by renderAll via data attribute */
+}
+function saveMine(){
+  if (!me) return Promise.resolve();
+  var snapshot = normVoter(voter(me));
+  snapshot.updatedAt = Date.now();
+  state.voters[me] = snapshot;
+  ensureOrder(me);
+  saveLocal();
+  saveInFlight += 1;
+  setSync("saving");
+  function once(){
+    return remoteGet().then(function(remote){
+      var body = normalizeRemote(remote);
+      body.voters[me] = snapshot;
+      state.order.forEach(function(n){ if (body.order.indexOf(n) < 0) body.order.push(n); });
+      return remotePost(body);
+    });
+  }
+  return once().then(function(){ return remoteGet(); }).then(function(remote){
+    var seen = normalizeRemote(remote);
+    var theirs = seen.voters[me];
+    if (!theirs || (theirs.updatedAt || 0) < snapshot.updatedAt) return once().then(function(){ return remoteGet(); });
+    return remote;
+  }).then(function(remote){
+    mergeRemote(remote);
+    state.voters[me] = snapshot;
+    lastSyncAt = Date.now();
+    saves += 1;
+    saveLocal();
+    setSync("live");
+    renderAll();
+  }).catch(function(){
+    setSync("offline");
+  }).then(function(){ saveInFlight = Math.max(0, saveInFlight - 1); });
+}
+function queueSave(){
+  saveChain = saveChain.then(function(){ return saveMine(); }, function(){ return saveMine(); });
+  return saveChain;
+}
+function poll(force){
+  if (!force && document.visibilityState === "hidden") return Promise.resolve();
+  if (saveInFlight > 0) return Promise.resolve();
+  return remoteGet().then(function(remote){
+    mergeRemote(remote);
+    lastSyncAt = Date.now();
+    saveLocal();
+    setSync("live");
+    renderAll();
+  }).catch(function(){ setSync("offline"); });
+}
+
+function renderPills(){
+  var h = state.order.map(function(n){
+    return '<button type="button" class="pill' + (me === n ? " on" : "") + '" data-v="' + esc(n) + '" style="--c:' + color(n) + '"><span class="dot">' + esc(initials(n)) + '</span>' + esc(n) + '</button>';
+  }).join("");
+  h += '<button type="button" class="pill add" id="addVoter">+ Add</button>';
+  $("pills").innerHTML = h;
+  $("votingas").innerHTML = me ? 'Voting as <b>' + esc(me) + '</b> · your ballot syncs to everyone on this page' : 'Pick your name to start voting';
+}
+function renderPace(){
+  var r = paceTally();
+  var opts = [
+    {k:"one", t:"1 Club Night + 1 Chill Night", d:"Party one night, take it easy the other."},
+    {k:"both", t:"Go Hard Both Nights", d:"Out late Friday and Saturday."}
+  ];
+  $("paceOpts").innerHTML = opts.map(function(o){
+    var mine = me && voter(me).pace === o.k;
+    var tie = r.one.length && r.one.length === r.both.length;
+    var lead = !tie && ((o.k === "one" && r.one.length > r.both.length) || (o.k === "both" && r.both.length > r.one.length));
+    return '<button type="button" data-pace="' + o.k + '" class="' + (mine ? "on" : "") + '"><b>' + o.t + '</b><span class="d">' + o.d + '</span>' +
+      '<span class="who"><span class="count">' + r[o.k].length + ' vote' + (r[o.k].length === 1 ? "" : "s") + '</span>' +
+      (lead ? '<span class="status lead">Leading</span>' : '') + (tie && r[o.k].length ? '<span class="status tie">Tied</span>' : '') +
+      namedPills(r[o.k]) + '</span></button>';
+  }).join("");
+}
+function winnerNames(w){
+  var names = [];
+  w.list.forEach(function(x){ x.voters.forEach(function(n){ if (names.indexOf(n) < 0) names.push(n); }); });
+  return names;
+}
+function miniList(){
+  var pw = paceWinner(), pt = paceTally(), cn = clubNight();
+  var h = '<li><div class="when">Pace</div><div class="pick">' + (pw === "one" ? "1 Club Night + 1 Chill Night" : pw === "both" ? "Go Hard Both Nights" : (pt.one.length ? "Tied" : "No votes yet")) + '</div><div class="meta">' + namedPills(pw === "one" ? pt.one : pw === "both" ? pt.both : pt.one.concat(pt.both)) + '</div></li>';
+  SLOTS.forEach(function(s){
+    var w = winners(s);
+    var chill = pw === "one" && s.late && s.id !== cn;
+    var pick = !w.list.length ? '<span class="nobody">No votes yet</span>' : esc(w.list.map(function(x){ return x.opt.t; }).join(" / ")) + (w.list.length > 1 ? ' <span class="tag tie">tie</span>' : '');
+    var cost = w.list.length ? w.list.map(function(x){ return money(x.opt.p); }).join(" / ") : "";
+    var count = w.max ? (w.list.length > 1 ? w.max + " each" : w.max + " vote" + (w.max === 1 ? "" : "s")) : "";
+    h += '<li><div class="when">' + slotLabel(s) + (chill ? " · chill" : "") + '</div><div class="pick">' + pick + '</div>' +
+      (w.list.length ? '<div class="meta">' + (cost ? cost + " · " : "") + count + '<div>' + namedPills(winnerNames(w)) + '</div></div>' : '') + '</li>';
+  });
+  return h;
+}
+function renderBudget(){
+  var b = budgetCalc();
+  $("entVal").textContent = money(b.ent === 0 ? 0 : b.ent);
+  if (b.ent === 0) $("entVal").textContent = "$0";
+  $("foodVal").textContent = b.food ? money(b.food) : "$0";
+  var pct = Math.min(100, b.ent / TARGET * 100);
+  var bar = $("entBar"); bar.style.width = pct + "%"; bar.classList.toggle("over", b.ent > TARGET);
+  $("entNote").textContent = b.ent > TARGET ? money(b.ent - TARGET) + " over the $500 target." : money(Math.max(0, TARGET - b.ent)) + " left under the $500 target.";
+  $("foodBar").style.width = Math.min(100, b.food / TARGET * 100) + "%";
+  var chips = '<span class="chip">Weekend total per person: <b>' + money((b.ent + b.food) || 0) + '</b></span>';
+  if (!(b.ent + b.food)) chips = '<span class="chip">Weekend total per person: <b>$0</b></span>';
+  state.order.forEach(function(n){ var v = state.voters[n]; if (v && v.budget) chips += '<span class="chip">' + esc(n) + '\'s target: <b>' + esc(/^\d+(\.\d+)?$/.test(v.budget) ? "$" + v.budget : v.budget) + '</b></span>'; });
+  $("budgetChips").innerHTML = chips;
+  $("bdTable").innerHTML = b.rows.map(function(r){
+    return '<tr><td>' + slotLabel(r.s) + ' · ' + esc(r.name) + (r.skip ? ' <span class="tag">chill night, not counted</span>' : '') + ' <span class="tag">' + (r.cat === "food" ? "food" : "entertainment") + '</span></td><td>' + (r.skip ? "—" : (r.p ? money(r.p) : "$0")) + '</td></tr>';
+  }).join("") || '<tr><td>No winning picks yet</td><td></td></tr>';
+  $("mobileLb").innerHTML = miniList();
+  $("sideLb").innerHTML = miniList();
+  $("sideEnt").textContent = b.ent ? money(b.ent) : "$0";
+  $("sideFood").textContent = b.food ? money(b.food) : "$0";
+  $("sideEntBar").style.width = pct + "%";
+  $("sideEntBar").classList.toggle("over", b.ent > TARGET);
+  $("sideFoodBar").style.width = Math.min(100, b.food / TARGET * 100) + "%";
+  $("sideEntNote").textContent = $("entNote").textContent;
+}
+function renderSlots(){
+  var h = "", lastDay = "";
+  var denom = Math.max(state.order.length, 1);
+  SLOTS.forEach(function(s){
+    if (s.day !== lastDay) {
+      lastDay = s.day;
+      h += '<div class="day" id="day-' + s.day + '"><h2>' + DAYS[s.day][0] + '</h2><span class="dt">' + DAYS[s.day][1] + '</span></div>';
+    }
+    var w = winners(s);
+    var winIds = {};
+    w.list.forEach(function(x){ winIds[x.opt.id] = 1; });
+    h += '<section class="slot" id="slot-' + s.id + '"><div class="slot-h"><div><div class="tm">' + esc(s.time) + '</div><h3>' + esc(s.title) + '</h3></div>' + (s.hint ? '<div class="hint">' + esc(s.hint) + '</div>' : '') + '</div><div class="cards">';
+    tally(s).forEach(function(x){
+      var o = x.opt;
+      var mine = me && (voter(me).votes[s.id] || []).indexOf(o.id) >= 0;
+      var isWin = !!winIds[o.id];
+      var tied = isWin && w.list.length > 1;
+      h += '<article class="opt' + (isWin ? " win" : "") + (mine ? " mine" : "") + '">' +
+        '<div class="row1"><div><h4>' + esc(o.t) + '</h4><div class="venue">' + esc(o.v) + (o.time ? ' · ' + esc(o.time) : '') + '</div></div>' +
+        '<div class="price"><b>' + (o.p ? money(o.p) : "Free") + '</b><small>' + esc(o.pl || "est.") + '</small></div></div>' +
+        (o.vibe ? '<p class="vibe">' + esc(o.vibe) + '</p>' : '') +
+        '<div class="badges">' + (o.kind ? '<span class="b kind">' + esc(o.kind) + '</span>' : '') + (o.badges || []).filter(function(b){ return b[0]; }).map(function(b){ return '<span class="b ' + (b[1] || "") + '">' + esc(b[0]) + '</span>'; }).join("") +
+        (isWin ? '<span class="status ' + (tied ? "tie" : "lead") + '">' + (tied ? "Tied" : "Leading") + '</span>' : '') + '</div>' +
+        '<div class="vbar"><i style="width:' + Math.round(x.n / denom * 100) + '%"></i></div>' +
+        '<div class="foot"><div class="tally"><span class="n">' + x.n + '</span><span>' + (x.n === 1 ? "vote" : "votes") + '</span>' + namedPills(x.voters) + '</div>' +
+        (o.url ? '<a class="lnk" href="' + esc(o.url) + '" target="_blank" rel="noopener">Details</a>' : '') +
+        '<button type="button" class="vote' + (mine ? " on" : "") + '" data-slot="' + s.id + '" data-opt="' + o.id + '">' + (mine ? "✓ Voted" : "Vote") + '</button></div></article>';
+    });
+    h += '</div></section>';
+  });
+  $("slots").innerHTML = h;
+}
+function renderNotes(){
+  $("notesList").innerHTML = state.order.map(function(n){
+    var v = state.voters[n] || normVoter({});
+    return '<div class="nrow"><div class="nm"><span class="npill" style="--c:' + color(n) + '"><i></i>' + esc(n) + '</span></div><div class="two">' +
+      '<input inputmode="decimal" placeholder="Budget $" data-budget="' + esc(n) + '" value="' + esc(v.budget) + '">' +
+      '<input placeholder="Note for the group" data-note="' + esc(n) + '" value="' + esc(v.note) + '" maxlength="180"></div></div>';
+  }).join("");
+}
+function hourLabel(h){
+  var x = h;
+  while (x >= 24) x -= 24;
+  var am = x < 12;
+  var h12 = x % 12; if (h12 === 0) h12 = 12;
+  return h12 + " " + (am ? "AM" : "PM");
+}
+function axisHtml(){
+  var h = "";
+  for (var t = AXIS0; t <= AXIS1; t++) h += '<span style="top:' + ((t - AXIS0) * HOUR) + 'px">' + hourLabel(t) + '</span>';
+  return h;
+}
+function layoutBlocks(slots){
+  var events = slots.map(function(s){
+    var span = SPANS[s.id];
+    return { slot:s, start:span[0], end:span[1] };
+  }).sort(function(a,b){ return a.start - b.start || a.end - b.end; });
+  var lanes = [];
+  events.forEach(function(ev){
+    var lane = 0;
+    while (lanes[lane] != null && lanes[lane] > ev.start + 0.01) lane++;
+    lanes[lane] = ev.end;
+    ev.lane = lane;
+  });
+  var n = Math.max(1, lanes.length);
+  events.forEach(function(ev){ ev.lanes = n; });
+  return events;
+}
+function blockHtml(ev){
+  var s = ev.slot, w = winners(s);
+  var top = (ev.start - AXIS0) * HOUR + 3;
+  var height = Math.max(36, (ev.end - ev.start) * HOUR - 6);
+  var left = 'calc(' + ev.lane + ' * (100% / ' + ev.lanes + ') + 4px)';
+  var width = 'calc(100% / ' + ev.lanes + ' - 8px)';
+  var title = w.list.length ? w.list.map(function(x){ return esc(x.opt.t); }).join(" / ") : "No votes yet";
+  var cost = w.list.length ? w.list.map(function(x){ return money(x.opt.p); }).join(" / ") : "";
+  var tie = w.list.length > 1;
+  var count = w.max ? (tie ? w.max + " each" : w.max + " vote" + (w.max === 1 ? "" : "s")) : "Open";
+  return '<button type="button" class="block' + (w.list.length ? "" : " empty") + '" data-jump="' + s.id + '" style="top:' + top + 'px;height:' + height + 'px;left:' + left + ';width:' + width + '">' +
+    '<div class="tm">' + esc(s.time) + '</div><div class="tt">' + title + '</div>' +
+    '<div class="meta">' + count + (cost ? ' · ' + cost : '') + '</div>' +
+    (w.list.length ? namedPills(winnerNames(w)) : '') +
+    (tie ? '<div><span class="status tie">Tied</span></div>' : (w.list.length ? '<div><span class="status lead">Leading</span></div>' : '')) +
+    '</button>';
+}
+function renderCalendar(){
+  var byDay = { fri:[], sat:[], sun:[] };
+  SLOTS.forEach(function(s){ byDay[s.day].push(s); });
+  var cols = ["fri","sat","sun"].map(function(day){
+    var events = layoutBlocks(byDay[day]);
+    var inner = events.map(blockHtml).join("");
+    if (day === "sun") {
+      var top = ((18 + 10/60) - AXIS0) * HOUR;
+      inner += '<div class="flight" style="top:' + top + 'px">Fly home 6:10 PM</div>';
+    }
+    return { day:day, inner:inner };
+  });
+  var desk = '<div class="cal-board"><div class="hd"></div>' +
+    cols.map(function(c){ return '<div class="hd">' + DAYS[c.day][0] + '<small>' + DAYS[c.day][1] + '</small></div>'; }).join("") +
+    '<div class="axis">' + axisHtml() + '</div>' +
+    cols.map(function(c){ return '<div class="col">' + c.inner + '</div>'; }).join("") +
+    '</div>';
+  var stack = cols.map(function(c){
+    return '<section class="stack-day"><h3>' + DAYS[c.day][0] + '<small>' + DAYS[c.day][1] + '</small></h3><div class="stack-row"><div class="axis">' + axisHtml() + '</div><div class="col">' + c.inner + '</div></div></section>';
+  }).join("");
+  $("calendar").innerHTML = desk + stack;
+}
+function picksFor(n, slot){
+  var v = state.voters[n];
+  if (!v) return '<span class="empty">—</span>';
+  var ids = v.votes[slot.id] || [];
+  if (!ids.length) return '<span class="empty">—</span>';
+  return '<div class="pickline">' + ids.map(function(id){ var o = optById(slot, id); return esc(o ? o.t : id); }).join("<br>") + '</div>';
+}
+function renderMatrix(){
+  var head = '<tr><th class="slot"> </th>' + state.order.map(function(n){
+    return '<th><span class="npill" style="--c:' + color(n) + '"><i></i>' + esc(n) + '</span></th>';
+  }).join("") + '</tr>';
+  var paceNames = { one:"1 Club Night + 1 Chill Night", both:"Go Hard Both Nights" };
+  var rows = '<tr><td class="slot">Clubbing Pace</td>' + state.order.map(function(n){
+    var v = state.voters[n];
+    var p = v && v.pace ? paceNames[v.pace] : "";
+    return '<td>' + (p ? '<div class="pickline">' + esc(p) + '</div>' : '<span class="empty">—</span>') + '</td>';
+  }).join("") + '</tr>';
+  SLOTS.forEach(function(s){
+    rows += '<tr><td class="slot">' + esc(slotLabel(s)) + '</td>' + state.order.map(function(n){ return '<td>' + picksFor(n, s) + '</td>'; }).join("") + '</tr>';
+  });
+  rows += '<tr><td class="slot">Budget target</td>' + state.order.map(function(n){
+    var v = state.voters[n]; var b = v && v.budget ? (/^\d+(\.\d+)?$/.test(v.budget) ? "$" + v.budget : v.budget) : "";
+    return '<td>' + (b ? '<div class="pickline">' + esc(b) + '</div>' : '<span class="empty">—</span>') + '</td>';
+  }).join("") + '</tr>';
+  rows += '<tr><td class="slot">Notes</td>' + state.order.map(function(n){
+    var v = state.voters[n];
+    return '<td>' + (v && v.note ? '<div class="pickline">' + esc(v.note) + '</div>' : '<span class="empty">—</span>') + '</td>';
+  }).join("") + '</tr>';
+  $("matrix").innerHTML = head + rows;
+}
+function renderAll(){
+  var ae = document.activeElement;
+  var key = ae && (ae.getAttribute("data-note") || ae.getAttribute("data-budget"));
+  var kind = ae && ae.getAttribute("data-note") ? "note" : "budget";
+  var caret = ae && typeof ae.selectionStart === "number" ? ae.selectionStart : null;
+  renderPills();
+  renderPace();
+  renderBudget();
+  renderSlots();
+  renderNotes();
+  renderCalendar();
+  renderMatrix();
+  $("shell").classList.toggle("with-side", view === "vote");
+  $("view-vote").hidden = view !== "vote";
+  $("view-cal").hidden = view !== "cal";
+  $("view-matrix").hidden = view !== "matrix";
+  Array.prototype.forEach.call(document.querySelectorAll("#switch button"), function(b){ b.classList.toggle("on", b.getAttribute("data-view") === view); });
+  if (key) {
+    var again = document.querySelector('[data-' + kind + '="' + key.replace(/"/g, "") + '"]');
+    if (again) { again.focus(); if (caret != null) { try { again.setSelectionRange(caret, caret); } catch(e){} } }
+  }
+}
+function setView(next){ view = next; renderAll(); }
+function openSlot(id){
+  view = "vote";
+  renderAll();
+  var el = document.getElementById("slot-" + id);
+  if (el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function requireMe(){
+  if (me) return true;
+  toast("Pick your name at the top first");
+  var bar = document.querySelector(".sticky");
+  if (bar) bar.scrollIntoView({ behavior:"smooth", block:"start" });
+  return false;
+}
+function toggleVote(sid, oid){
+  if (!requireMe()) return Promise.resolve();
+  var vv = voter(me);
+  var arr = (vv.votes[sid] || []).slice();
+  var i = arr.indexOf(oid);
+  if (i >= 0) arr.splice(i, 1); else arr.push(oid);
+  vv.votes[sid] = arr;
+  vv.updatedAt = Date.now();
+  var y = window.scrollY;
+  saveLocal();
+  renderAll();
+  window.scrollTo(0, y);
+  return queueSave();
+}
+function togglePace(k){
+  if (!requireMe()) return Promise.resolve();
+  var v = voter(me);
+  v.pace = v.pace === k ? null : k;
+  v.updatedAt = Date.now();
+  saveLocal();
+  renderAll();
+  return queueSave();
+}
+
+document.addEventListener("click", function(e){
+  var p = e.target.closest(".pill[data-v]");
+  if (p) { me = p.getAttribute("data-v"); try { localStorage.setItem(KEY + "-me", me); } catch(x){} renderAll(); return; }
+  if (e.target.closest("#addVoter")) {
+    var n = prompt("Friend's name");
+    if (!n) return;
+    n = n.trim().replace(/\s+/g, " ").slice(0, 24);
+    if (!n) return;
+    ensureOrder(n);
+    voter(n);
+    me = n;
+    try { localStorage.setItem(KEY + "-me", me); } catch(x){}
+    saveLocal();
+    renderAll();
+    queueSave();
+    return;
+  }
+  var sw = e.target.closest("#switch button");
+  if (sw) { setView(sw.getAttribute("data-view")); return; }
+  var pc = e.target.closest("[data-pace]");
+  if (pc) { togglePace(pc.getAttribute("data-pace")); return; }
+  var vb = e.target.closest(".vote");
+  if (vb) { toggleVote(vb.getAttribute("data-slot"), vb.getAttribute("data-opt")); return; }
+  var jump = e.target.closest("[data-jump]");
+  if (jump) { openSlot(jump.getAttribute("data-jump")); return; }
+});
+var noteTimer;
+document.addEventListener("input", function(e){
+  var b = e.target.getAttribute && e.target.getAttribute("data-budget");
+  var n = e.target.getAttribute && e.target.getAttribute("data-note");
+  if (!b && !n) return;
+  var who = b || n;
+  if (who !== me) { me = who; try { localStorage.setItem(KEY + "-me", me); } catch(x){} }
+  if (b) voter(b).budget = e.target.value.trim();
+  if (n) voter(n).note = e.target.value;
+  voter(who).updatedAt = Date.now();
+  saveLocal();
+  renderPills();
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(function(){ queueSave(); }, 450);
+});
+$("refresh").addEventListener("click", function(){ poll(); });
+$("copySummary").addEventListener("click", function(){
+  var lines = [];
+  lines.push("Vegas Dec 18–20 · Wolfpack");
+  var pw = paceWinner();
+  if (pw) lines.push("Pace: " + (pw === "one" ? "1 Club Night + 1 Chill Night" : "Go Hard Both Nights"));
+  var cn = clubNight();
+  SLOTS.forEach(function(s){
+    var w = winners(s); if (!w.list.length) return;
+    var chill = pw === "one" && s.late && s.id !== cn;
+    lines.push("• " + slotLabel(s) + ": " + w.list.map(function(x){ return x.opt.t; }).join(" / ") + " (" + w.max + ")" + (chill ? " · chill night" : ""));
+  });
+  var b = budgetCalc();
+  lines.push("Entertainment & tickets: " + (b.ent ? money(b.ent) : "$0") + " / $500 per person");
+  lines.push("Food, separate: " + (b.food ? money(b.food) : "$0"));
+  state.order.forEach(function(n){
+    var v = state.voters[n]; if (!v) return;
+    if (v.budget || v.note) lines.push(n + (v.budget ? " · target " + (/^\d+(\.\d+)?$/.test(v.budget) ? "$" + v.budget : v.budget) : "") + (v.note ? " · " + v.note : ""));
+  });
+  lines.push(location.origin + location.pathname);
+  var txt = lines.join("\n");
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.left = "-999px";
+    document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch(e){} document.body.removeChild(ta); return ok;
+  }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function(){ toast("Summary copied for the group chat"); }, function(){ toast(fallback() ? "Summary copied for the group chat" : "Copy failed"); });
+  else toast(fallback() ? "Summary copied for the group chat" : "Copy failed");
+});
+
+state = seedState();
+var cached = loadLocal();
+if (cached && cached.voters) mergeRemote(cached);
+try {
+  var old = JSON.parse(localStorage.getItem("wolfpack-vegas-vote-v1") || "null");
+  if (old && old.voters) {
+    Object.keys(old.voters).forEach(function(n){ if (old.voters[n] && old.voters[n].ts && !old.voters[n].updatedAt) old.voters[n].updatedAt = old.voters[n].ts; });
+    mergeRemote(old);
+  }
+} catch(e){}
+try { me = localStorage.getItem(KEY + "-me") || localStorage.getItem("wolfpack-vegas-vote-v1-me"); } catch(e){}
+if (me && state.order.indexOf(me) < 0) me = null;
+renderAll();
+poll(true).then(function(){ booted = true; readyResolve(); }, function(){ booted = true; readyResolve(); });
+setInterval(function(){ if (syncMode === "live") setSync("live"); }, 5000);
+setInterval(function(){ if (document.visibilityState === "visible") poll(); }, 12000);
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") poll(); });
+
+window.__wolfpack = {
+  ready: ready,
+  state: function(){ return state; },
+  setMe: function(n){ me = n; ensureOrder(n); try { localStorage.setItem(KEY + "-me", n); } catch(e){} renderAll(); },
+  vote: toggleVote,
+  pace: togglePace,
+  note: function(text){ if (!me) return Promise.resolve(); voter(me).note = text; voter(me).updatedAt = Date.now(); saveLocal(); renderNotes(); return queueSave(); },
+  poll: poll,
+  status: function(){ return syncMode; },
+  saves: function(){ return saves; },
+  liveUrl: LIVE_URL
+};
+})();
+</script>
+</body>
+</html>
