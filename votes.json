@@ -1,0 +1,123 @@
+{
+  "order": [
+    "Nicolas",
+    "Vaclav",
+    "Sean",
+    "nics prostate examiner"
+  ],
+  "voters": {
+    "Sean": {
+      "note": "Prefers 1 club night, defers to Nick. Not into Steve Aoki / big-room EDM; likes house. Interested in a strip club.",
+      "pace": "one",
+      "votes": {
+        "sun": [
+          "su-chill"
+        ],
+        "sat-aft": [
+          "sa-sphere"
+        ],
+        "fri-late": [
+          "fl-lema"
+        ],
+        "fri-show": [
+          "fs-o",
+          "fs-abs",
+          "fs-topgolf"
+        ],
+        "sat-late": [
+          "tl-liv"
+        ],
+        "sat-show": [
+          "ss-o",
+          "ss-abs",
+          "ss-topgolf"
+        ],
+        "sat-lunch": [
+          "sl-bacch"
+        ],
+        "sat-dinner": [
+          "sd-cut"
+        ]
+      },
+      "budget": "",
+      "updatedAt": 1
+    },
+    "Vaclav": {
+      "note": "Proposed a $500/person budget for entertainment & tickets.",
+      "pace": "both",
+      "votes": {},
+      "budget": "500",
+      "updatedAt": 1
+    },
+    "Nicolas": {
+      "note": "",
+      "pace": null,
+      "votes": {
+        "sun": [
+          "su-chill"
+        ],
+        "sat-aft": [
+          "sa-sphere",
+          "sa-dayclub"
+        ],
+        "fri-late": [
+          "fl-lema"
+        ],
+        "fri-show": [
+          "fs-abs"
+        ],
+        "sat-late": [
+          "tl-omnia",
+          "tl-sapphire"
+        ],
+        "sat-show": [
+          "ss-shin"
+        ],
+        "sat-lunch": [
+          "sl-bacch"
+        ],
+        "sat-dinner": [
+          "sd-tao"
+        ]
+      },
+      "budget": "",
+      "updatedAt": 1797472858732
+    },
+    "nics prostate examiner": {
+      "note": "",
+      "pace": "both",
+      "votes": {
+        "sun": [
+          "su-bouchon",
+          "su-chill"
+        ],
+        "sat-aft": [
+          "sa-guns"
+        ],
+        "fri-late": [
+          "fl-lema"
+        ],
+        "fri-show": [
+          "fs-abs"
+        ],
+        "sat-late": [
+          "tl-liv"
+        ],
+        "sat-show": [
+          "ss-o"
+        ],
+        "sat-lunch": [
+          "sl-bacch"
+        ],
+        "fri-dinner": [
+          "fd-bouchon"
+        ],
+        "sat-dinner": [
+          "sd-cut"
+        ]
+      },
+      "budget": "",
+      "updatedAt": 1797475019481
+    }
+  }
+}

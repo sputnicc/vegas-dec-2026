@@ -56,6 +56,12 @@ a{color:var(--gold2)}
 .sync.live i{background:var(--emerald);box-shadow:0 0 0 4px rgba(61,204,142,.15)}
 .sync.saving i{background:var(--gold);animation:pulse 1s ease infinite}
 .sync.offline i{background:var(--amber)}
+.sync.snapshot i{background:var(--gold);box-shadow:0 0 0 4px rgba(224,194,122,.18)}
+a.book{display:inline-flex;align-items:center;margin-top:6px;border-radius:999px;padding:7px 11px;background:linear-gradient(180deg,#f3e2b3,#d7b56a);color:#1a1406 !important;font-weight:700;font-size:12.5px;text-decoration:none;line-height:1.2;border:1px solid #e7d7a4}
+.block a.book,.mini a.book{padding:4px 8px;font-size:11px}
+.bookstrip{margin:0 0 16px}
+.bookstrip h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:0 0 8px}
+.booktable td{min-width:0}
 @keyframes pulse{50%{opacity:.35}}
 .refresh{border:1px solid var(--line2);background:transparent;color:var(--gold2);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:680;cursor:pointer}
 .refresh:hover{border-color:var(--gold)}
@@ -306,6 +312,7 @@ footer{color:var(--dim);font-size:11.5px;text-align:center;margin:26px 0 8px;lin
         <div class="kicker">Weekend</div>
         <h2>Live calendar</h2>
         <p class="cal-note">Mornings stay clear for the 3–4 AM recovery. The board runs <b>1 PM → 4 AM</b>. Tap a block to vote on that slot.</p>
+        <div id="bookstrip"></div>
         <div id="calendar"></div>
       </section>
     </div>
@@ -361,10 +368,13 @@ window.addEventListener("error", function(e){ window.__errs.push(String(e.messag
 
 var COLORS = {Nicolas:"#e0c27a", Vaclav:"#3dcc8e", Sean:"#f0a0c4"};
 var EXTRA_COLORS = ["#b79cff","#e2b15a","#ff8a65","#9ad7ff","#c5e86c"];
-var DEFAULT_VOTERS = ["Nicolas","Vaclav","Sean"];
+var DEFAULT_VOTERS = ["Nicolas","Vaclav","Sean","nics prostate examiner"];
 var TARGET = 500;
 var LIVE_URL = "https://api.npoint.io/b6721f848b5e1705b0fb";
-var KEY = "wolfpack-vegas-vote-v3";
+var KEY = "wolfpack-vegas-vote-v4";
+var SNAP_URL = "https://raw.githubusercontent.com/sputnicc/vegas-dec-2026/main/votes.json";
+var SNAP_LABEL = "Synced snapshot (Dec 16, 11:35 PM)";
+var usingSnapshot = false;
 var HOUR = 44;
 var AXIS0 = 13;
 var AXIS1 = 28;
@@ -479,13 +489,10 @@ var SPANS = {
 };
 
 var SEED = {
-  Sean: { pace:"one", votes:{
-      "fri-late":["fl-lema"], "sat-late":["tl-liv"],
-      "fri-show":["fs-o","fs-abs","fs-topgolf"], "sat-show":["ss-o","ss-abs","ss-topgolf"],
-      "sat-aft":["sa-sphere"], "sat-lunch":["sl-bacch"], "sat-dinner":["sd-cut"], "sun":["su-chill"] },
-    note:"Prefers 1 club night, defers to Nick. Not into Steve Aoki / big-room EDM; likes house. Interested in a strip club.", budget:"", updatedAt:1 },
-  Vaclav: { pace:"both", votes:{}, note:"Proposed a $500/person budget for entertainment & tickets.", budget:"500", updatedAt:1 },
-  Nicolas: { pace:null, votes:{ "sat-aft":["sa-guns"] }, note:"", budget:"", updatedAt:1 }
+  Sean: { note:"Prefers 1 club night, defers to Nick. Not into Steve Aoki / big-room EDM; likes house. Interested in a strip club.", pace:"one", votes:{"sun":["su-chill"],"sat-aft":["sa-sphere"],"fri-late":["fl-lema"],"fri-show":["fs-o","fs-abs","fs-topgolf"],"sat-late":["tl-liv"],"sat-show":["ss-o","ss-abs","ss-topgolf"],"sat-lunch":["sl-bacch"],"sat-dinner":["sd-cut"]}, budget:"", updatedAt:1 },
+  Vaclav: { note:"Proposed a $500/person budget for entertainment & tickets.", pace:"both", votes:{}, budget:"500", updatedAt:1 },
+  Nicolas: { note:"", pace:null, votes:{"sun":["su-chill"],"sat-aft":["sa-sphere","sa-dayclub"],"fri-late":["fl-lema"],"fri-show":["fs-abs"],"sat-late":["tl-omnia","tl-sapphire"],"sat-show":["ss-shin"],"sat-lunch":["sl-bacch"],"sat-dinner":["sd-tao"]}, budget:"", updatedAt:1797472858732 },
+  "nics prostate examiner": { note:"", pace:"both", votes:{"sun":["su-bouchon","su-chill"],"sat-aft":["sa-guns"],"fri-late":["fl-lema"],"fri-show":["fs-abs"],"sat-late":["tl-liv"],"sat-show":["ss-o"],"sat-lunch":["sl-bacch"],"fri-dinner":["fd-bouchon"],"sat-dinner":["sd-cut"]}, budget:"", updatedAt:1797475019481 }
 };
 
 var state = { voters:{}, order:DEFAULT_VOTERS.slice() };
@@ -505,7 +512,10 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function seedState(){
   var s = { voters:{}, order:DEFAULT_VOTERS.slice() };
-  Object.keys(SEED).forEach(function(n){ s.voters[n] = normVoter(clone(SEED[n])); });
+  Object.keys(SEED).forEach(function(n){
+    s.voters[n] = normVoter(clone(SEED[n]));
+    if (s.order.indexOf(n) < 0) s.order.push(n);
+  });
   return s;
 }
 function normVoter(v){
@@ -603,9 +613,17 @@ function mergeRemote(remote){
     if (!lv || (iv.updatedAt || 0) >= (lv.updatedAt || 0)) state.voters[n] = iv;
   });
 }
+function snapshotState(){
+  return { order: DEFAULT_VOTERS.slice(), voters: clone(SEED) };
+}
 function remoteGet(){
   return fetch(LIVE_URL + "?t=" + Date.now(), { method:"GET", cache:"no-store", headers:{ Accept:"application/json" } })
-    .then(function(r){ if (!r.ok) throw new Error("GET " + r.status); return r.json(); });
+    .then(function(r){ if (!r.ok) throw new Error("GET " + r.status); usingSnapshot = false; return r.json(); })
+    .catch(function(){
+      return fetch(SNAP_URL + "?t=" + Date.now(), { method:"GET", cache:"no-store", headers:{ Accept:"application/json" } })
+        .then(function(r){ if (!r.ok) throw new Error("SNAP " + r.status); usingSnapshot = true; return r.json(); })
+        .catch(function(){ usingSnapshot = true; return snapshotState(); });
+    });
 }
 function remotePost(body){
   return fetch(LIVE_URL, { method:"POST", cache:"no-store", headers:{ "Content-Type":"application/json", Accept:"application/json" }, body: JSON.stringify(body) })
@@ -618,6 +636,7 @@ function setSync(mode){
   el.classList.remove("live","saving","offline");
   if (mode === "saving") { el.classList.add("saving"); text.textContent = "Saving..."; return; }
   if (mode === "offline") { el.classList.add("offline"); text.textContent = "Offline · saved on this phone"; return; }
+  if (mode === "snapshot") { el.classList.add("snapshot"); text.textContent = SNAP_LABEL; return; }
   el.classList.add("live");
   var age = Math.max(0, Date.now() - lastSyncAt);
   var label = "just now";
@@ -673,9 +692,9 @@ function poll(force){
     mergeRemote(remote);
     lastSyncAt = Date.now();
     saveLocal();
-    setSync("live");
+    setSync(usingSnapshot ? "snapshot" : "live");
     renderAll();
-  }).catch(function(){ setSync("offline"); });
+  }).catch(function(){ setSync(usingSnapshot ? "snapshot" : "offline"); });
 }
 
 function renderPills(){
@@ -702,6 +721,33 @@ function renderPace(){
       namedPills(r[o.k]) + '</span></button>';
   }).join("");
 }
+
+function cardNote(o){
+  var badges = (o.badges || []).filter(function(b){ return b && b[0]; });
+  var card = badges.filter(function(b){ return /card/i.test(b[0]); })[0];
+  if (card) return card[0];
+  if (o.pl) return o.pl;
+  return badges.length ? badges[0][0] : "";
+}
+function bookLinks(list, label){
+  var items = (list || []).filter(function(x){ return x && x.opt && x.opt.url; });
+  if (!items.length) return "";
+  return items.map(function(x){
+    var text = items.length > 1 ? "Book " + x.opt.t + " \u2197" : label;
+    return '<a class="book" data-book="1" onclick="event.stopPropagation()" href="' + esc(x.opt.url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>';
+  }).join("");
+}
+function bookStripHtml(){
+  var rows = SLOTS.map(function(s){
+    var w = winners(s);
+    var picks = w.list.length ? w.list.map(function(x){ return esc(x.opt.t); }).join(" / ") : '<span class="empty">No votes yet</span>';
+    var price = w.list.length ? w.list.map(function(x){ return money(x.opt.p); }).join(" / ") : "—";
+    var note = w.list.length ? w.list.map(function(x){ return cardNote(x.opt); }).filter(Boolean).join(" · ") : "";
+    var books = bookLinks(w.list, "Book / Tickets \u2197");
+    return '<tr><td class="slot">' + esc(slotLabel(s)) + '<div class="pickline">' + esc(s.time) + '</div></td><td><div class="pickline">' + picks + '</div></td><td>' + (w.max ? (w.list.length > 1 ? w.max + " each" : w.max + " vote" + (w.max === 1 ? "" : "s")) : "0") + '<div>' + namedPills(winnerNames(w)) + '</div></td><td>' + price + '</td><td>' + esc(note) + '</td><td>' + (books || "—") + '</td></tr>';
+  }).join("");
+  return '<div class="kicker">Tonight</div><h2>Ready to Book · Leading Picks</h2><div class="matrix-wrap"><table class="matrix booktable"><thead><tr><th class="slot">Day &amp; time</th><th>Leading pick</th><th>Votes</th><th>Price / person</th><th>Card / note</th><th>Book</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
 function winnerNames(w){
   var names = [];
   w.list.forEach(function(x){ x.voters.forEach(function(n){ if (names.indexOf(n) < 0) names.push(n); }); });
@@ -716,8 +762,8 @@ function miniList(){
     var pick = !w.list.length ? '<span class="nobody">No votes yet</span>' : esc(w.list.map(function(x){ return x.opt.t; }).join(" / ")) + (w.list.length > 1 ? ' <span class="tag tie">tie</span>' : '');
     var cost = w.list.length ? w.list.map(function(x){ return money(x.opt.p); }).join(" / ") : "";
     var count = w.max ? (w.list.length > 1 ? w.max + " each" : w.max + " vote" + (w.max === 1 ? "" : "s")) : "";
-    h += '<li><div class="when">' + slotLabel(s) + (chill ? " · chill" : "") + '</div><div class="pick">' + pick + '</div>' +
-      (w.list.length ? '<div class="meta">' + (cost ? cost + " · " : "") + count + '<div>' + namedPills(winnerNames(w)) + '</div></div>' : '') + '</li>';
+    h += '<li><div class="when">' + slotLabel(s) + (chill ? " · chill" : "") + '<div class="tm">' + esc(s.time) + '</div></div><div class="pick">' + pick + '</div>' +
+      (w.list.length ? '<div class="meta">' + (cost ? cost + " / person · " : "") + count + '<div>' + namedPills(winnerNames(w)) + '</div>' + bookLinks(w.list, "Book ↗") + '</div>' : '') + '</li>';
   });
   return h;
 }
@@ -771,7 +817,7 @@ function renderSlots(){
         (isWin ? '<span class="status ' + (tied ? "tie" : "lead") + '">' + (tied ? "Tied" : "Leading") + '</span>' : '') + '</div>' +
         '<div class="vbar"><i style="width:' + Math.round(x.n / denom * 100) + '%"></i></div>' +
         '<div class="foot"><div class="tally"><span class="n">' + x.n + '</span><span>' + (x.n === 1 ? "vote" : "votes") + '</span>' + namedPills(x.voters) + '</div>' +
-        (o.url ? '<a class="lnk" href="' + esc(o.url) + '" target="_blank" rel="noopener">Details</a>' : '') +
+        bookLinks([{opt:o}], "Book / Tickets ↗") +
         '<button type="button" class="vote' + (mine ? " on" : "") + '" data-slot="' + s.id + '" data-opt="' + o.id + '">' + (mine ? "✓ Voted" : "Vote") + '</button></div></article>';
     });
     h += '</div></section>';
@@ -824,12 +870,13 @@ function blockHtml(ev){
   var cost = w.list.length ? w.list.map(function(x){ return money(x.opt.p); }).join(" / ") : "";
   var tie = w.list.length > 1;
   var count = w.max ? (tie ? w.max + " each" : w.max + " vote" + (w.max === 1 ? "" : "s")) : "Open";
-  return '<button type="button" class="block' + (w.list.length ? "" : " empty") + '" data-jump="' + s.id + '" style="top:' + top + 'px;height:' + height + 'px;left:' + left + ';width:' + width + '">' +
+  return '<div role="button" tabindex="0" class="block' + (w.list.length ? "" : " empty") + '" data-jump="' + s.id + '" style="top:' + top + 'px;height:' + height + 'px;left:' + left + ';width:' + width + '">' +
     '<div class="tm">' + esc(s.time) + '</div><div class="tt">' + title + '</div>' +
-    '<div class="meta">' + count + (cost ? ' · ' + cost : '') + '</div>' +
+    '<div class="meta">' + count + (cost ? ' · ' + cost + ' / person' : '') + '</div>' +
     (w.list.length ? namedPills(winnerNames(w)) : '') +
     (tie ? '<div><span class="status tie">Tied</span></div>' : (w.list.length ? '<div><span class="status lead">Leading</span></div>' : '')) +
-    '</button>';
+    bookLinks(w.list, "Book ↗") +
+    '</div>';
 }
 function renderCalendar(){
   var byDay = { fri:[], sat:[], sun:[] };
@@ -851,6 +898,8 @@ function renderCalendar(){
   var stack = cols.map(function(c){
     return '<section class="stack-day"><h3>' + DAYS[c.day][0] + '<small>' + DAYS[c.day][1] + '</small></h3><div class="stack-row"><div class="axis">' + axisHtml() + '</div><div class="col">' + c.inner + '</div></div></section>';
   }).join("");
+  var strip = $("bookstrip");
+  if (strip) strip.innerHTML = bookStripHtml();
   $("calendar").innerHTML = desk + stack;
 }
 function picksFor(n, slot){
@@ -944,6 +993,7 @@ function togglePace(k){
 }
 
 document.addEventListener("click", function(e){
+  if (e.target.closest("[data-book]")) { e.stopPropagation(); return; }
   var p = e.target.closest(".pill[data-v]");
   if (p) { me = p.getAttribute("data-v"); try { localStorage.setItem(KEY + "-me", me); } catch(x){} renderAll(); return; }
   if (e.target.closest("#addVoter")) {
@@ -967,7 +1017,7 @@ document.addEventListener("click", function(e){
   var vb = e.target.closest(".vote");
   if (vb) { toggleVote(vb.getAttribute("data-slot"), vb.getAttribute("data-opt")); return; }
   var jump = e.target.closest("[data-jump]");
-  if (jump) { openSlot(jump.getAttribute("data-jump")); return; }
+  if (jump && !e.target.closest("[data-book]")) { openSlot(jump.getAttribute("data-jump")); return; }
 });
 var noteTimer;
 document.addEventListener("input", function(e){
